@@ -1,0 +1,9 @@
+services:
+  yarncone:
+    build: .
+    ports:
+      - "13820:13611"
+    volumes:
+      - ./data:/data
+    environment:
+      YARNCONE_DB: /data/yarncone.db

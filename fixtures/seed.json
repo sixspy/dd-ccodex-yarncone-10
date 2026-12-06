@@ -1,0 +1,103 @@
+{
+  "vats": [
+    {"vat_code": "VAT-A1", "capacity_kg": 420, "valve_feedback_ok": true, "occupied_lot_code": "YC-2604-07"},
+    {"vat_code": "VAT-B2", "capacity_kg": 380, "valve_feedback_ok": true},
+    {"vat_code": "VAT-C3", "capacity_kg": 500, "valve_feedback_ok": false}
+  ],
+  "lots": [
+    {
+      "lot_code": "YC-2604-01",
+      "color_name": "青瓷色",
+      "fiber_blend": "精梳棉60/粘胶40",
+      "target_twist_cpm": 820.5,
+      "moisture_pct": 6.2,
+      "colorfast_pending": 0,
+      "archived": 0,
+      "sale_grade": "mass",
+      "upper_meters": 12400,
+      "lower_meters": 12380,
+      "meters_txn_id": "MET-seed-01",
+      "vat_code": "VAT-B2",
+      "dye_case_closed": 1,
+      "status": "finished",
+      "created_at": "2026-04-01T08:00:00+00:00",
+      "timeline": [
+        {"seq": 1, "event_kind": "intake", "title": "纱批入列", "detail": "仓库交接完成", "actor": "仓库"},
+        {"seq": 2, "event_kind": "dye_start", "title": "染程开计", "detail": "染缸 VAT-B2 开缸", "actor": "染色"},
+        {"seq": 3, "event_kind": "dye_close", "title": "染程结案", "detail": "色差合格封缸", "actor": "染色"},
+        {"seq": 4, "event_kind": "winding", "title": "络筒完成", "detail": "双路张力稳定", "actor": "络筒"}
+      ]
+    },
+    {
+      "lot_code": "YC-2604-07",
+      "color_name": "深海苔",
+      "fiber_blend": "涤棉65/35",
+      "target_twist_cpm": 760.0,
+      "moisture_pct": 6.8,
+      "colorfast_pending": 0,
+      "archived": 0,
+      "sale_grade": "mass",
+      "vat_code": "VAT-A1",
+      "dye_case_closed": 0,
+      "status": "dyeing",
+      "created_at": "2026-04-07T06:30:00+00:00",
+      "timeline": [
+        {"seq": 1, "event_kind": "intake", "title": "纱批入列", "detail": "排缸通过", "actor": "计划"},
+        {"seq": 2, "event_kind": "dye_start", "title": "染程开计", "detail": "染缸 VAT-A1 升温", "actor": "染色"}
+      ]
+    },
+    {
+      "lot_code": "YC-2604-12",
+      "color_name": "雾纱米",
+      "fiber_blend": "莫代尔100",
+      "target_twist_cpm": 690.0,
+      "moisture_pct": 8.1,
+      "colorfast_pending": 1,
+      "archived": 0,
+      "sale_grade": "mass",
+      "status": "queued",
+      "created_at": "2026-04-12T10:00:00+00:00",
+      "timeline": [
+        {"seq": 1, "event_kind": "intake", "title": "纱批入列", "detail": "含水抽检偏高待复测", "actor": "质检"}
+      ]
+    },
+    {
+      "lot_code": "YC-2603-99",
+      "color_name": "试样珊瑚",
+      "fiber_blend": "精梳棉100",
+      "target_twist_cpm": 800.0,
+      "moisture_pct": 6.0,
+      "colorfast_pending": 0,
+      "archived": 0,
+      "sale_grade": "sample",
+      "vat_code": "VAT-B2",
+      "dye_case_closed": 1,
+      "status": "dyed",
+      "created_at": "2026-03-28T14:00:00+00:00",
+      "timeline": [
+        {"seq": 1, "event_kind": "intake", "title": "试样纱登记", "detail": "不可量产可售", "actor": "研发"}
+      ]
+    },
+    {
+      "lot_code": "YC-2602-15",
+      "color_name": "旧批藏青",
+      "fiber_blend": "粘胶80/亚麻20",
+      "target_twist_cpm": 740.0,
+      "moisture_pct": 5.9,
+      "colorfast_pending": 0,
+      "archived": 1,
+      "sale_grade": "mass",
+      "dye_case_closed": 1,
+      "status": "shipped",
+      "created_at": "2026-02-15T09:00:00+00:00",
+      "timeline": [
+        {"seq": 1, "event_kind": "archive", "title": "纱批归档", "detail": "历史批号只读", "actor": "档案"}
+      ]
+    }
+  ],
+  "tension_readings": [
+    {"lot_code": "YC-2604-01", "creel_side": "left", "reading_cn": 4.2},
+    {"lot_code": "YC-2604-01", "creel_side": "right", "reading_cn": 4.25},
+    {"lot_code": "YC-2604-07", "creel_side": "left", "reading_cn": 3.9}
+  ]
+}
