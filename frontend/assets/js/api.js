@@ -59,6 +59,36 @@
         body: JSON.stringify({ lot_id: lotId }),
       });
     },
+    reportWrongDye(vat, lotId, actualColor, note) {
+      return request("/api/vats/" + encodeURIComponent(vat) + "/wrong-dye/report", {
+        method: "POST",
+        body: JSON.stringify({ lot_id: lotId, actual_color: actualColor || "青瓷色", note: note || "" }),
+      });
+    },
+    rollbackWrongDye(vat, lotId) {
+      return request("/api/vats/" + encodeURIComponent(vat) + "/wrong-dye/rollback", {
+        method: "POST",
+        body: JSON.stringify({ lot_id: lotId }),
+      });
+    },
+    shadowWrongDye(vat, lotId, note) {
+      return request("/api/vats/" + encodeURIComponent(vat) + "/wrong-dye/shadow", {
+        method: "POST",
+        body: JSON.stringify({ lot_id: lotId, note: note || "" }),
+      });
+    },
+    confirmWrongDye(vat, shadowCode) {
+      return request("/api/vats/" + encodeURIComponent(vat) + "/wrong-dye/confirm", {
+        method: "POST",
+        body: JSON.stringify({ shadow_code: shadowCode }),
+      });
+    },
+    wrongDyeState(vat) {
+      return request("/api/vats/" + encodeURIComponent(vat) + "/wrong-dye");
+    },
+    listWrongDyeCases() {
+      return request("/api/vats/wrong-dye/cases");
+    },
     signOutbound(lotId) {
       return request("/api/outbound/sign", {
         method: "POST",

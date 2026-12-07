@@ -327,3 +327,123 @@ table.data th {
     grid-template-columns: 1fr;
   }
 }
+
+/* yarncone-10 错染裁决：染缸页单一状态灯 + 甲乙动作区 */
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #93372e;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vat-tile.wd-active {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(181, 69, 58, 0.12);
+}
+
+.vat-tile.wd-done {
+  border-color: var(--ok);
+  border-style: solid;
+}
+
+.wd-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--cream-200);
+}
+
+.wd-report-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--cream-50);
+}
+
+.wd-input {
+  flex: 1 1 120px;
+  min-width: 110px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--cream-200);
+}
+
+.wd-lamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.wd-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.wd-lamp-report {
+  background: #fdf3e0;
+  color: #9a6a12;
+}
+
+.wd-lamp-shadow {
+  background: #efe7fb;
+  color: #6b3fa0;
+}
+
+.wd-lamp-detained {
+  background: #fde8d8;
+  color: var(--danger);
+}
+
+.wd-lamp-rollback {
+  background: #e3f2e9;
+  color: var(--ok);
+}
+
+.wd-meta {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.wd-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.wd-actions .btn {
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+
+.wd-intercept-head {
+  font-size: 0.88rem;
+  color: var(--danger);
+  font-weight: 600;
+  padding: 4px 0 8px;
+}
+
+tr.wd-row-blocked {
+  background: #fdf6f4;
+}

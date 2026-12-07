@@ -63,6 +63,15 @@
       moistureClass(pct) {
         return pct > 7.5 ? "badge badge-warn" : "badge";
       },
+      wdText(c) {
+        const map = {
+          reported: "错色待裁决（实测 " + c.actual_color + "）",
+          shadow: "影子扣留中（" + c.case_code + "，待班长升正）",
+          detained: "正式扣留中（" + c.case_code + "，禁出库）",
+          rolled_back: "已整缸回退（甲，" + c.case_code + "）",
+        };
+        return map[c.status] || c.status;
+      },
     },
     mounted() {
       this.refreshList();
@@ -95,6 +104,9 @@
                 <span class="k">含水</span>
                 <span><span :class="moistureClass(detail.lot.moisture_pct)">{{ detail.lot.moisture_pct }}%</span></span>
                 <span class="k">染缸</span><span>{{ detail.lot.vat_code || '—' }}</span>
+                <span class="k">错染裁决</span>
+                <span v-if="detail.wrong_dye" :class="['badge', { 'badge-warn': ['reported','shadow','detained'].includes(detail.wrong_dye.status) }]">{{ wdText(detail.wrong_dye) }}</span>
+                <span v-else>无错染案</span>
                 <span class="k">络筒闸门</span>
                 <span>{{ detail.winding_gate.allowed ? '可上络筒' : detail.winding_gate.reason }}</span>
               </div>

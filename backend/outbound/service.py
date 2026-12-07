@@ -10,6 +10,7 @@ from backend.pending_cuts import colorfast_sample_blocks_outbound
 from backend.pending_cuts import dye_open_blocks_outbound_release
 from backend.pending_cuts import outbound_twist_prefill_before_print
 from backend.pending_cuts import sample_yarn_marked_mass_sale
+from backend.vats.wrong_dye import assert_lot_releasable
 
 
 def list_slips(limit: int = 100) -> list[dict[str, Any]]:
@@ -30,6 +31,8 @@ def sign_outbound(
     lot = get_lot(lot_id)
     if not lot:
         raise ValueError("纱批不存在")
+    # yarncone-10：错染待裁决 / 影子扣留 / 正式扣留中的批，出库签服务硬拒（不只靠页面禁用）
+    assert_lot_releasable(lot_id)
     if lot.get("colorfast_pending"):
         raise ValueError(colorfast_sample_blocks_outbound.RULE_LABEL)
     if lot.get("sale_grade") == "sample":
